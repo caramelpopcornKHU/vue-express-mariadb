@@ -92,7 +92,7 @@ import { useAppStore } from "@/stores/app";
 import { usePostStore } from "@/stores/post";
 
 const postStore = usePostStore();
-const { posts, mode, selectedIndex } = storeToRefs(postStore);
+const { posts, mode, selectedIndex, user } = storeToRefs(postStore);
 
 // Axios 불러오기
 import axios from "axios";
@@ -119,9 +119,16 @@ const selectedFile = ref("");
 
 onMounted(() => {
   console.log(`PostWriteView::onMounted 호출됨`);
+
+  if(user.value == 'anonymous'){
+    router.replace('/');
+  }
+
   if (mode.value == "add") {
+    // 앱 헤더 제목
     title.value = "새 게시물 작성";
   } else if (mode.value == "modify") {
+    // 앱 헤더 제목
     title.value = "게시물 수정";
     const selected = posts.value[selectedIndex.value];
 
@@ -133,12 +140,13 @@ onMounted(() => {
 
 function save() {
   console.log(`PostWriteView::save() <- 호출`);
-
+  
   const category = postCategory.value;
   const title = postTitle.value;
   const contents = postContents.value;
 
   const item = {
+    user: user.value,
     category: category,
     title: title,
     contents: contents,

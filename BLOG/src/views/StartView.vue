@@ -19,7 +19,7 @@
         </button>
         <button
           class="btn btn-primary d-flex justify-content-center align-items-center"
-          @click="signIn()"
+          @click="signUp()"
         >
           회원가입
         </button>
@@ -29,6 +29,9 @@
 </template>
 
 <script setup>
+// vue
+import { onMounted } from "vue";
+
 import { useRouter } from "vue-router";
 const router = useRouter();
 
@@ -39,12 +42,24 @@ import { useAppStore } from "@/stores/app";
 const appStore = useAppStore();
 const { fullScreen } = storeToRefs(appStore);
 
+// pinia 저장소
+import { usePostStore } from "@/stores/post";
+
+const postStore = usePostStore();
+const { user } = storeToRefs(postStore);
+
+
+
+onMounted(() =>{
+  user.value = 'anonymous';
+});
+
 function login() {
   router.push("/login");
 }
 
-function signIn() {
-  router.push("/signin");
+function signUp() {
+  router.push("/signup");
 }
 
 function goToHome() {

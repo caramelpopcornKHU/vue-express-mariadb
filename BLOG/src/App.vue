@@ -14,11 +14,8 @@
 
       <span class="fs-2 fw-bold">{{ title }}</span>
 
-      <button class="btn btn-icon btn-light" @click="goToLogin()">
-        <i class="ki-duotone ki-setting-2 fs-2x text-primary">
-          <span class="path1"></span>
-          <span class="path2"></span>
-        </i>
+      <button class="btn btn-primary btn-light" @click="goToLogin()">
+        <span>로그아웃</span>
       </button>
     </div>
 
@@ -189,8 +186,14 @@ import { useAppStore } from "@/stores/app";
 const appStore = useAppStore();
 const { fullScreen, title } = storeToRefs(appStore);
 
-// 전체화면으로 보일 것인지의 여부
-//const fullScreen = ref(false);
+
+// pinia 저장소
+import { usePostStore } from "@/stores/post";
+
+const postStore = usePostStore();
+const { user } = storeToRefs(postStore);
+
+
 
 let drawer;
 
@@ -200,6 +203,11 @@ const activeDrawerMenu = ref("home");
 // 화면이 보이기 전에 한 번 호출됨
 onMounted(() => {
   console.log(`App::onMounted 호출됨.`);
+
+  // anonymous -> 로그인 안된상태
+  if(user.value == 'anonymous'){
+    router.replace('/');
+  }
 
   // Drawer 설정
   KTDrawer.createInstances();
@@ -263,7 +271,13 @@ function drawerButtonClicked(name) {
 }
 
 function goToHome() {
-  router.push("/");
+  console.log(`gotohome`);
+  console.log(`${user.value}`);
+  if(user.value == 'anonymous'){
+    console.log(`현재유저:${user.value}`);
+    router.push('/');
+  }
+  router.push("/start");
 }
 
 function goToSearch() {

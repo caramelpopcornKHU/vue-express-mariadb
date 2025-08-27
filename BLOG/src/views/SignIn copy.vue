@@ -94,7 +94,7 @@ async function signin() {
     console.log(`해쉬화된 password: ${hashedPassword}`);
 
     // 회원가입 request보내기
-    const response = await api.post("/sign-in", {
+    const response = await api.post("/sign-up", {
       username: username.value,
       password: hashedPassword,
       email: email.value,
