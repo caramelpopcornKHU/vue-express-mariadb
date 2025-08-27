@@ -1,0 +1,228 @@
+<template>
+  <!-----가장바깥 start----->
+  <div class="d-flex flex-column">
+    <!-----오늘의 등산로 민원 신청 긴급 start----->
+    <div class="d-flex justify-content-center">
+      <!-----등산로 왼쪽-긴급 오른쪽 start----->
+      <div class="d-flex flex-row">
+        <!-----오늘의 등산로 start----->
+        <div class="m-2 p-2 border border-warning card hover-elevate-up bgi-size-cover bgi-position-center"
+        style="background-image: url('/public/assets/media/project/todaymountain.jpg');" @click="goToHome()">
+        <span class="ms-5 fs-1 text text-gray-200">오늘의 등산로</span>
+            <div class="card-body d-flex flex-column-fluid">
+              <span class="fs-1 text text-gray-200">등산로</span>
+              <span class="fs-1 text text-gray-200">보기</span>
+            </div>
+          
+          </div>
+        <!-----오늘의 등산로 end----->
+        <!-----민원신청 + 긴급 start----->
+        <div class="m-2 p-2 card " >
+          <!-----민원신청 start----->
+          <div
+            class="w-70 m-2 p-2 border border card hover-elevate-up bgi-size-cover bgi-position-center"
+            style="background-image: url('/public/assets/media/project/rubbercone.png');"
+          >
+            <a href="#" class="shadow-sm parent-hover">
+              <span class="ms-5 mb-6 fs-1 text-gray-200">민원신청</span>
+              <div class="card-body d-flex align-items-start">
+                <span class="fs-2 text-white">불편,개선사항 접수</span>
+              </div>
+            </a>
+          </div>
+          <!-----민원신청 end----->
+          <!-----긴급 start----->
+
+          <div
+            class="w-30 m-2 p-7 border border-warning card hover-elevate-up bgi-size-cover bgi-position-center"
+            style="
+              background-image: url('/public/assets/media/project/sos.webp');
+            "
+          >
+            <a href="https://www.119.go.kr/Center119/main.do" class="shadow-sm parent-hover">
+              <span class="ms-5 mb-6 fs-1 text-gray-200"></span>
+
+              <div class="card-body d-flex align-items-start">
+                <span class="fs-1 text-secondary"></span>
+              </div>
+            </a>
+          </div>
+          <!-----긴급 end----->
+        </div>
+        <!-----민원신청 + 긴급 end----->
+      </div>
+      <!-----등산로 왼쪽-긴급 오른쪽 end----->
+    </div>
+    <!-----오늘의 등산로 민원 신청 긴급 end----->
+
+    <!-----등산 + 커뮤니티 start----->
+    <div class="d-flex justify-content-center">
+      <!----- 왼쪽 등산 + 오른쪽 커뮤니티 start----->
+      <div class="d-flex flex-row">
+        <!-----등산 start----->
+        <div
+          class="m-2 p-2 border border-warning card hover-elevate-up bgi-size-auto bgi-no-repeat bgi-position-center"
+          style="
+            
+            background-image: url('/public/assets/media/project/scope.jpg');
+          "
+        >
+          <a href="#" class="shadow-sm parent-hover">
+            <span class="ms-5 mb-6 fs-1 text-gray-200">등산</span>
+            <div class="card-body d-flex align-items-start">
+              <span class="fs-1  text-gray-200">나만의 등산기록</span>
+            </div>
+          </a>
+        </div>
+        <!-----등산 end----->
+        <!-----커뮤니티 start----->
+        <div
+          class="m-2 p-2 border border-warning card hover-elevate-up bgi-size-cover bgi-position-center"
+          style="
+            
+            background-image: url('/public/assets/media/project/community.jpg');
+          "
+        >
+          <a href="http://172.168.10.29:5173/document" class="shadow-sm parent-hover">
+            <span class="ms-5 mb-6 fs-1 text-gray-200">커뮤니티</span>
+            <div class="card-body d-flex flex-column">
+              <span class="fs-1 text-gray-200">#오등완</span>
+              <span class="fs-1 text-gray-200">#등린이</span>
+            </div>
+          </a>
+        </div>
+        <!-----커뮤니티 end----->
+      </div>
+      <!----- 왼쪽 등산 + 오른쪽 커뮤니티 end----->
+    </div>
+    <!-----등산 + 커뮤니티 end----->
+    <!-----어서와 등산은 처음이지 start----->
+    <div class="d-flex justify-content-center">
+      <div class="ps-20 pe-20 pt-5 pb-5 m-7 card">
+        <h4 class="fw-bolder mb-4">어제의 등산은 처음이지?</h4>
+        <div class="d-flex gap-5">
+          <div class="symbol symbol-50px symbol-circle card">
+            <img src="/public/assets/media/avatars/300-20.jpg" alt="" />
+          </div>
+          <div class="symbol symbol-50px symbol-circle card">
+            <img src="/public/assets/media/avatars/300-1.jpg" alt="" />
+          </div>
+          <div class="symbol symbol-50px symbol-circle card">
+            <img src="/public/assets/media/avatars/300-5.jpg" alt="" />
+          </div>
+          
+        </div>
+      </div>
+    </div>
+    <!-----어서와 등산은 처음이지 end----->
+    <!-----지금 가장 핫한 게시물 start----->
+    <div class="d-flex justify-content-center ">
+      <div class="px-5 m-5 card">
+        <h4 class="fw-bolder pt-5 mb-4">지금 가장 핫한 게시물 🔥</h4>
+        <div class="d-flex flex-column gap-3">
+          
+          <div v-for="(item,index) in posts" :key="item.id" class="card postcard">
+            <a href="/document" class="d-flex align-items-center bg-white p-3 rounded shadow-sm text-dark text-hover-primary">
+            <span class="me-3 fw-bolder text-primary">{{index+1}}등</span>
+            <span class="p-7">{{ item.likes}} likes </span>
+            <span>{{ item.title }}</span>
+          </a>
+          </div>
+          
+        </div>
+      </div>
+    </div>
+    <!-----지금 가장 핫한 게시물 end----->
+  </div>
+  <!-----가장바깥 end----->
+  <div class="mt-5 mb-20"></div>
+</template>
+
+<script setup>
+import { ref, onMounted } from "vue";
+
+// 스토어 불러오기
+import { storeToRefs } from "pinia";
+
+import { useAppStore } from "@/stores/app";
+const appStore = useAppStore();
+const { title } = storeToRefs(appStore);
+
+import router from "@/router";
+
+import { usePostStore } from "@/stores/post";
+
+const postStore = usePostStore();
+const { posts, mode, selectedIndex } = storeToRefs(postStore);
+
+// api 불러오기
+import { api } from "@/util/api";
+
+onMounted(() => {
+  console.log(`HomeView::onMounted 호출됨`);
+
+  title.value = "홈";
+
+
+  requestPostListAll();
+});
+
+function goToHome(){
+  router.push('/');
+  console.log(`gotohome`);
+}
+
+
+async function requestPostListAll() {
+  console.log(`requestPostListAll 호출됨`);
+
+  try {
+    const response = await api.post("/list-like");
+    console.log(`응답 -> ${JSON.stringify(response.data)}`);
+    posts.value = response.data.data.data;
+  } catch (err) {
+    console.error(`에러 -> ${err}`);
+  }
+}
+
+</script>
+
+<style scoped>
+/* 모바일 화면을 위한 래퍼 스타일 */
+.mobile-wrapper {
+  max-width: 420px;
+  margin: 0 auto;
+  background-color: #f8f9fa; /* 배경색을 약간 회색으로 */
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+}
+
+/* 하단 고정 네비게이션 바 */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  border-top: 1px solid #eee;
+  background-color: #ffffff;
+  z-index: 1000;
+}
+
+.bottom-nav .nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 0;
+  color: #a1a5b7;
+  text-decoration: none;
+}
+
+.bottom-nav .nav-item.active {
+  color: #009ef7; /* Metronic primary color */
+}
+
+.bottom-nav .nav-text {
+  font-size: 0.8rem;
+  margin-top: 2px;
+}
+</style>
