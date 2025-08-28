@@ -55,7 +55,7 @@
               <span class="path3"></span>
             </i>
           </span>
-          <span class="menu-title">등산로 찾기</span>
+          <span class="menu-title">이미지 분류기</span>
         </div>
 
         <div
@@ -141,7 +141,7 @@
                 <span class="path3"></span>
               </i>
             </span>
-            <span class="menu-title m-2">등산로 찾기</span>
+            <span class="menu-title m-2">이미지 분류기</span>
           </div>
         </div>
 

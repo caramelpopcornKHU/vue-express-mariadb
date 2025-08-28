@@ -6,22 +6,28 @@
       <!-----등산로 왼쪽-긴급 오른쪽 start----->
       <div class="d-flex flex-row">
         <!-----오늘의 등산로 start----->
-        <div class="m-2 p-2 border border-warning card hover-elevate-up bgi-size-cover bgi-position-center"
-        style="background-image: url('/public/assets/media/project/todaymountain.jpg');" @click="goToSearch()">
-        <span class="ms-5 fs-1 text text-gray-200">오늘의 등산로</span>
-            <div class="card-body d-flex flex-column-fluid">
-              <span class="fs-1 text text-gray-200">등산로</span>
-              <span class="fs-1 text text-gray-200">보기</span>
-            </div>
-          
+        <div
+          class="m-2 p-2 border border-warning card hover-elevate-up bgi-size-cover bgi-position-center"
+          style="background-image: url('/public/assets/media/project/ai.jpg')"
+          @click="goToSearch()"
+        >
+          <span class="ms-5 fs-1 text text-gray-200">이미지 분류기</span>
+          <div class="card-body d-flex flex-column">
+            <span class="p-2 fs-5 text text-gray-200">python</span>
+            <span class="p-2 fs-5 text text-gray-200">tensorflow</span>
+            <span class="p-2 fs-5 text text-gray-200">convnext</span>
+            <span class="p-2 fs-5 text text-gray-200">docker image</span>
           </div>
+        </div>
         <!-----오늘의 등산로 end----->
         <!-----민원신청 + 긴급 start----->
-        <div class="m-2 p-2 card " >
+        <div class="m-2 p-2 card">
           <!-----민원신청 start----->
           <div
             class="w-70 m-2 p-2 border border card hover-elevate-up bgi-size-cover bgi-position-center"
-            style="background-image: url('/public/assets/media/project/rubbercone.png');"
+            style="
+              background-image: url('/public/assets/media/project/rubbercone.png');
+            "
           >
             <a href="#" class="shadow-sm parent-hover">
               <span class="ms-5 mb-6 fs-1 text-gray-200">민원신청</span>
@@ -39,7 +45,10 @@
               background-image: url('/public/assets/media/project/sos.webp');
             "
           >
-            <a href="https://www.119.go.kr/Center119/main.do" class="shadow-sm parent-hover">
+            <a
+              href="https://www.119.go.kr/Center119/main.do"
+              class="shadow-sm parent-hover"
+            >
               <span class="ms-5 mb-6 fs-1 text-gray-200"></span>
 
               <div class="card-body d-flex align-items-start">
@@ -63,31 +72,26 @@
         <div
           class="m-2 p-2 border border-warning card hover-elevate-up bgi-size-auto bgi-no-repeat bgi-position-center"
           style="
-            
             background-image: url('/public/assets/media/project/scope.jpg');
           "
         >
           <a href="#" class="shadow-sm parent-hover">
             <span class="ms-5 mb-6 fs-1 text-gray-200">등산</span>
             <div class="card-body d-flex align-items-start">
-              <span class="fs-1  text-gray-200">나만의 등산기록</span>
+              <span class="fs-1 text-gray-200">나만의 등산기록</span>
             </div>
           </a>
         </div>
         <!-----등산 end----->
         <!-----커뮤니티 start----->
         <div
-          class="m-2 p-2 border border-warning card hover-elevate-up bgi-size-cover bgi-position-center"
-          style="
-            
-            background-image: url('/public/assets/media/project/community.jpg');
-          "
+          class="m-2 p-2 border border-danger card hover-elevate-up bgi-size-cover bgi-position-center"
+          style="background-image: url('/public/assets/media/project/main.png')"
         >
           <a class="shadow-sm parent-hover" @click="goToPost()">
-            <span class="ms-5 mb-6 fs-1 text-gray-200">커뮤니티</span>
+            <span class="mb-6 fs-1 text-gray-200">Moti-Media</span>
             <div class="card-body d-flex flex-column">
-              <span class="fs-1 text-gray-200">#오등완</span>
-              <span class="fs-1 text-gray-200">#등린이</span>
+              <span class="fs-1 text-dark"></span>
             </div>
           </a>
         </div>
@@ -102,28 +106,38 @@
         <h4 class="fw-bolder mb-4">🚩명예의 전당 Top 4🔥</h4>
         <div class="d-flex gap-5">
           <!--여기를 user 받아와서 v-for로 부르기 -->
-          <div v-for="(item,index) in topUsers" class="symbol symbol-50px symbol-circle">
-            <span class="symbol-label bg-light-danger text-danger fw-semibold">{{ item.USER }}</span>
+          <div
+            v-for="(item, index) in topUsers"
+            class="symbol symbol-50px symbol-circle"
+          >
+            <span
+              class="symbol-label bg-light-danger text-danger fw-semibold"
+              >{{ item.USER }}</span
+            >
           </div>
-
         </div>
       </div>
     </div>
     <!-----어서와 등산은 처음이지 end----->
     <!-----지금 가장 핫한 게시물 start----->
-    <div class="d-flex justify-content-center ">
+    <div class="d-flex justify-content-center">
       <div class="px-5 m-5 card">
         <h4 class="fw-bolder pt-5 mb-4">지금 가장 핫한 게시물 🔥</h4>
         <div class="d-flex flex-column gap-3">
-          
-          <div v-for="(item,index) in posts" :key="item.id" class="card postcard">
-            <div  class="d-flex align-items-center bg-white p-3 rounded shadow-sm text-dark text-hover-primary" @click="goToPost()">
-              <span class="me-3 fw-bolder text-primary">{{index+1}}등</span>
-              <span class="p-7">{{ item.likes}} likes </span>
-             <span>{{ item.title }}</span>
+          <div
+            v-for="(item, index) in posts"
+            :key="item.id"
+            class="card postcard"
+          >
+            <div
+              class="d-flex align-items-center bg-white p-3 rounded shadow-sm text-dark text-hover-primary"
+              @click="goToPost()"
+            >
+              <span class="me-3 fw-bolder text-primary">{{ index + 1 }}등</span>
+              <span class="p-7">{{ item.likes }} likes </span>
+              <span>{{ item.title }}</span>
             </div>
           </div>
-          
         </div>
       </div>
     </div>
@@ -159,18 +173,18 @@ import { api } from "@/util/api";
 onMounted(() => {
   console.log(`HomeView::onMounted 호출됨`);
 
-  title.value = "홈";
-
-  if(user.value == 'anonymous'){
-    router.replace('/');
+  if (user.value == "anonymous") {
+    router.replace("/");
+    return;
   }
+  title.value = "홈";
 
   requestPostListAll();
   requestTopUser();
 });
 
-function goToSearch(){
-  router.push('/search');
+function goToSearch() {
+  router.push("/search");
   console.log(`goToSearch`);
 }
 
@@ -198,10 +212,9 @@ async function requestPostListAll() {
   }
 }
 
-function goToPost(){
-  router.push('/document');
+function goToPost() {
+  router.push("/document");
 }
-
 </script>
 
 <style scoped>

@@ -62,7 +62,6 @@
       <div style="margin-top: 1em">
         <pagination :requestFunc="requestPostList" :pagination="pagination1" />
       </div>
-
     </div>
 
     <div class="mb-10">
@@ -112,7 +111,7 @@ const { makePagination } = usePagination();
 const pagination1 = ref({});
 
 // utcDateString <- 협정 세계시를 포멧에 맞게 변경하기
-import {format} from 'date-fns'
+import { format } from "date-fns";
 
 onMounted(() => {
   console.log(`DocumentView::onMounted 호출됨`);
@@ -120,8 +119,9 @@ onMounted(() => {
   // pinia store - header 게시물
   title.value = "게시물";
 
-  if(user.value == 'anonymous'){
-    router.replace('/');
+  if (user.value == "anonymous") {
+    router.replace("/");
+    return;
   }
 
   // 웹서버로 요청하기
@@ -144,7 +144,7 @@ async function requestPostList(page, perPage) {
 
     // posts의 시간을 협정 세계시 -> yyyy-MM-dd HH:mm:ss 형식으로 바꾸기
     posts.value.forEach(function (val, idx) {
-      val.createDate = format(val.createDate, 'yyyy-MM-dd HH:mm:ss');
+      val.createDate = format(val.createDate, "yyyy-MM-dd HH:mm:ss");
     });
 
     //const utcDateString = post.value
@@ -163,44 +163,40 @@ async function pressedLike(id) {
   } catch (error) {
     console.error(`에러 -> ${error}`);
   }
-  
+
   requestPostList(pagination1.value.page, 4);
 }
 
 async function removePost(id, username) {
   console.log(`PostView::removePost 호출됨`);
 
-  if(username == user.value){
+  if (username == user.value) {
     try {
-    const response = await api.post("/remove", { id: id });
-    console.log(`응답: ${JSON.stringify(response.data)}`);
+      const response = await api.post("/remove", { id: id });
+      console.log(`응답: ${JSON.stringify(response.data)}`);
     } catch (err) {
-    console.error(`에러 -> ${err}`);
+      console.error(`에러 -> ${err}`);
     }
-  } else{
+  } else {
     alert(`다른 사람 게시물을 삭제할 수 없습니다.`);
   }
 
-  
   requestPostList(pagination1.value.page, 4);
 }
 
 // parameter의 username은 posts에서 각 포스트의 작성자 값 들어옴
 // username과 현재 로그인된 user를 비교해서 맞다면 수정하러 갈 수가 있음
 function modifyPost(index, username) {
-
   console.log(`parameter username: ${username}`);
   console.log(`현재 로그인  유저 : ${user.value}`);
 
-  if(username == user.value){
+  if (username == user.value) {
     mode.value = "modify";
     selectedIndex.value = index;
     router.push("/post-write");
-  } else{
+  } else {
     alert(`다른사람의 게시물을 수정할 수 없습니다.`);
   }
-
-  
 }
 
 // 새 게시글 작성 화면으로
